@@ -1,0 +1,74 @@
+/* ============================================================
+   css/scan.css — สแกนบาร์โค้ด/กล้อง
+   ลำดับกฎในไฟล์นี้คงตามลำดับเดิม (กฎที่ซ้ำกันกฎล่างสุดชนะ)
+   ============================================================ */
+.scan{width:min(96vw,520px);padding:14px}
+.vw{position:relative;overflow:hidden;border-radius:14px;background:#000}
+.vw video{display:block;aspect-ratio:4/3;object-fit:cover}
+.scanbox{text-align:center;background:linear-gradient(160deg,var(--tint),#fff 65%)}
+.scan{width:min(96vw,460px)}
+.vw{aspect-ratio:2/1;transition:box-shadow .2s;box-shadow:0 0 0 2px color-mix(in srgb,var(--ac2) 35%,transparent)}
+.vw video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.cn{position:absolute;width:28px;height:28px;border:0 solid var(--ac2);pointer-events:none}
+.vw.hit .cn{border-color:#22c7a1}
+.cn.a{left:8px;top:8px;border-left-width:3px;border-top-width:3px;border-radius:12px 0 0 0}
+.cn.b{right:8px;top:8px;border-right-width:3px;border-top-width:3px;border-radius:0 12px 0 0}
+.cn.c{left:8px;bottom:8px;border-left-width:3px;border-bottom-width:3px;border-radius:0 0 0 12px}
+.cn.d{right:8px;bottom:8px;border-right-width:3px;border-bottom-width:3px;border-radius:0 0 12px 0}
+.sl{position:absolute;left:16px;right:16px;top:50%;height:2px;background:var(--ac2);box-shadow:0 0 14px var(--ac2);pointer-events:none;animation:scn 1.4s ease-in-out infinite alternate}
+@keyframes scn{from{opacity:.35}to{opacity:1}}
+.vw.hit .sl{display:none}
+.fr{position:absolute;width:56px;height:56px;border:2px solid #fff;border-radius:50%;opacity:0;pointer-events:none}
+.fr.go{animation:fr .6s}
+@keyframes fr{from{opacity:1;transform:translate(-50%,-50%) scale(1.5)}to{opacity:0;transform:translate(-50%,-50%) scale(.8)}}
+.zb{min-width:54px;padding:8px 14px;border:0;border-radius:99px;background:var(--tint);color:var(--mut);font:600 14px Prompt,sans-serif;cursor:pointer;flex:none}
+.zb.on{background:var(--ac);color:#fff}
+@media(prefers-reduced-motion:reduce){
+.sl{animation:none}
+}
+@media(max-width:760px){
+.scanbox{display:none}
+.scan{width:calc(100vw - 16px);max-height:92dvh;overflow:auto}
+dialog.scan{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:24px 24px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+}
+@media(max-width:820px){
+ dialog.scan{width:calc(100vw - 24px);max-width:460px;margin:auto;border-radius:26px;padding:14px;max-height:92dvh;overflow:auto}
+}
+/* camera opening */
+.vw{position:relative}
+.vwld{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:color-mix(in srgb,#000 58%,transparent);color:#fff;z-index:3;font-size:14px;border-radius:inherit}
+.vw.ldc .vwld{display:flex}
+.vwld .ldrCat{position:relative;left:auto;bottom:auto;font-size:44px;animation:none}
+.vwld small{font-size:14px}
+.vwld small:after{content:"...";animation:ldrDot 1.2s ease-in-out infinite}
+#camF{position:fixed;right:0;bottom:calc(94px + env(safe-area-inset-bottom));z-index:7;display:flex;align-items:center;transition:transform .34s cubic-bezier(.2,.8,.2,1),bottom .32s cubic-bezier(.2,.8,.2,1)}
+#camF.c{transform:translateX(calc(100% - 26px))}
+#camF .camTab{flex:none;width:26px;height:50px;border:0;border-radius:16px 0 0 16px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;opacity:.92;box-shadow:-3px 4px 12px var(--shc,#0003)}
+#camF .camTab svg{width:18px;height:18px;transition:transform .3s}
+#camF.c .camTab svg{transform:rotate(180deg)}
+#camF .camW{position:relative;margin:0 14px 0 6px}
+#camF .camMain{width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 10px 24px var(--shc,#0004);transition:transform .15s}
+#camF .camMain:active{transform:scale(.93)}
+#camF .camMain svg{width:27px;height:27px;stroke-width:2}
+#camF .camMain .xx,#camF.o .camMain .cm{display:none}
+#camF.o .camMain .xx{display:block}
+#camF .camMenu{position:absolute;right:6px;bottom:calc(100% + 12px);display:flex;flex-direction:column;gap:10px;align-items:flex-end;opacity:0;visibility:hidden;transform:translateY(14px) scale(.92);transform-origin:bottom right;transition:opacity .2s,transform .24s cubic-bezier(.2,.9,.3,1),visibility 0s .24s}
+#camF.o .camMenu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#camF .camMenu button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;cursor:pointer;font:600 14px Prompt,sans-serif;color:var(--ink)}
+#camF .camMenu span{background:#fff;padding:7px 14px;border-radius:99px;box-shadow:0 6px 16px #0002;white-space:nowrap}
+#camF .camMenu i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ac);box-shadow:0 6px 16px #0002;border:2px solid color-mix(in srgb,var(--ac) 25%,#fff)}
+#camF .camMenu svg{width:22px;height:22px}
+body.nvh #camF{bottom:calc(26px + env(safe-area-inset-bottom))}
+@media(max-width:820px){
+body.hasq #camF{bottom:calc(172px + env(safe-area-inset-bottom))}
+}
+@media(min-width:821px){
+#camF,body.nvh #camF{bottom:28px}
+}
+@media(prefers-reduced-motion:reduce){
+#camF,#camF *{transition:none!important}
+}
+.vwld .ldrFr{width:68px;height:68px}
+.vwld .ldrFr img{width:54px;height:54px}
+.vwld .ldrFr:before{inset:-5px}
+#camF .camMain .em{font-size:28px}

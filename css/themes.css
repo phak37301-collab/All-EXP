@@ -1,0 +1,48 @@
+/* ============================================================
+   css/themes.css — ตัวแปรสี/ธีม (:root, data-theme, data-style)
+   ลำดับกฎในไฟล์นี้คงตามลำดับเดิม (กฎที่ซ้ำกันกฎล่างสุดชนะ)
+   ============================================================ */
+:root{--s1:#4338ca;--s2:#7c3aed;--s3:#c084fc;--tint:#eceeff;--ink:#1c2240;--mut:#7a84a6;--card:#fff;--ac:#5b5bf0;--ac2:#7f5cff;--ln:#e6eaf4;--sh:0 8px 28px #3b4a9a14}
+:root{--ac:#111827;--ac2:#1f2937;--s1:#111827;--s2:#1f2937;--tint:#f2f3f5;--ink:#101216;--mut:#7b8290;--ln:#e8eaee}
+:root{--ac:#5b5bf0;--ac2:#8b5cf6;--s1:#4338ca;--s2:#7c3aed;--tint:#eef0ff;--ink:#1c2240;--mut:#6f7a99;--ln:#e6e9f5}
+:root{--ac:#e23d7c;--ac2:#b84bd6;--s1:#7a3fe0;--s2:#e23d7c;--tint:#fff0f6;--ink:#2b2350;--mut:#6e6690;--ln:#f3dfe9;--card:#fff}
+:root[data-style=cool] input,:root[data-style=cool] select{border-radius:10px;background:var(--tint)}
+:root[data-style=cool] input:focus,:root[data-style=cool] select:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+:root{--h:338;--sa:1;--L:54%}
+:root[data-theme=pink]{--h:338;--L:54%}
+:root[data-theme=red]{--h:352;--L:48%}
+:root[data-theme=orange]{--h:22;--L:46%}
+:root[data-theme=green]{--h:148;--L:34%}
+:root[data-theme=teal]{--h:178;--L:32%}
+:root[data-theme=ocean]{--h:202;--L:42%}
+:root[data-theme=blue]{--h:224;--L:50%}
+:root[data-theme=violet]{--h:262;--L:54%}
+:root[data-theme=mono]{--h:220;--sa:.08;--L:24%}
+:root{
+ --ac:hsl(var(--h) calc(var(--sa)*72%) var(--L));
+ --ac2:hsl(calc(var(--h) + 30) calc(var(--sa)*62%) calc(var(--L) + 6%));
+ --s1:hsl(calc(var(--h) + 20) calc(var(--sa)*58%) calc(var(--L) - 12%));
+ --s2:var(--ac);
+ --tint:hsl(var(--h) calc(var(--sa)*100%) 96%);
+ --ln:hsl(var(--h) calc(var(--sa)*55%) 92%);
+ --ink:hsl(var(--h) calc(var(--sa)*30% + 6%) 18%);
+ --mut:hsl(var(--h) calc(var(--sa)*14% + 4%) 42%);
+ --shc:hsl(var(--h) calc(var(--sa)*70%) 45% / .14);
+ --gnd:hsl(var(--h) calc(var(--sa)*80%) 80%);
+ --hd:linear-gradient(120deg,hsl(var(--h) calc(var(--sa)*100%) 92%) 0,hsl(calc(var(--h) + 28) calc(var(--sa)*100%) 93%) 48%,hsl(calc(var(--h) + 85) calc(var(--sa)*100%) 93%) 100%);
+ --bg:radial-gradient(50% 40% at 100% 0,hsl(var(--h) calc(var(--sa)*100%) 88% / .75),transparent 70%),radial-gradient(45% 40% at 0 100%,hsl(calc(var(--h) + 80) calc(var(--sa)*100%) 90% / .7),transparent 70%),radial-gradient(35% 30% at 70% 60%,hsl(calc(var(--h) + 150) calc(var(--sa)*80%) 90% / .6),transparent 70%),hsl(var(--h) calc(var(--sa)*100%) 98%);
+}
+:root[data-style=cool]{
+ --ac:hsl(var(--h) calc(var(--sa)*72%) calc(var(--L) - 6%));
+ --ac2:hsl(calc(var(--h) + 18) calc(var(--sa)*65%) calc(var(--L) - 2%));
+ --s1:hsl(var(--h) calc(var(--sa)*45% + 4%) 11%);
+ --s2:hsl(var(--h) calc(var(--sa)*60%) calc(var(--L) - 14%));
+ --tint:hsl(var(--h) calc(var(--sa)*35%) 95%);
+ --ln:hsl(var(--h) calc(var(--sa)*22%) 88%);
+ --ink:hsl(var(--h) calc(var(--sa)*38% + 4%) 11%);
+ --mut:hsl(var(--h) calc(var(--sa)*12% + 3%) 38%);
+ --shc:hsl(var(--h) calc(var(--sa)*60%) 15% / .22);
+ --gnd:#ffffff40;
+ --hd:linear-gradient(120deg,hsl(var(--h) calc(var(--sa)*45% + 4%) 11%) 0,hsl(var(--h) calc(var(--sa)*60%) calc(var(--L) - 14%)) 68%,hsl(var(--h) calc(var(--sa)*70%) calc(var(--L) - 4%)) 100%);
+ --bg:linear-gradient(160deg,hsl(var(--h) calc(var(--sa)*22%) 92%),hsl(var(--h) calc(var(--sa)*20%) 88%) 60%,hsl(var(--h) calc(var(--sa)*20%) 93%));
+}
