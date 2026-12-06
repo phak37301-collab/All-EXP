@@ -185,11 +185,11 @@ em.em{position:static!important;display:inline-block!important;font-family:"Noto
 .dpH .dst,.ltc,.dti.big{background:color-mix(in srgb,var(--c) 26%,#fff)!important}
 .ib2.rd{background:linear-gradient(135deg,#f43f5e,#be123c)!important;box-shadow:0 4px 10px #be123c60}
 
-/* ===== รายการหลัก: แยกยอดตามวันหมดอายุในแถวเดียว ===== */
-.dcs{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.dcp{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1;padding:4px 9px 4px 7px;border-radius:99px;background:color-mix(in srgb,var(--c,#999) 14%,#fff);border:1px solid color-mix(in srgb,var(--c,#999) 42%,#fff);color:#2b303b;white-space:nowrap}
-.dcp i{width:8px;height:8px;border-radius:50%;background:var(--c,#999)}
-.dcp em{font-style:normal;font-weight:700}.dcp em::after{content:" ชิ้น";font-weight:400;color:var(--mut)}
-.dcp.more{background:var(--tint);border-color:var(--ln)}
-.qt .qtt{display:block;font-style:normal;font-size:11.5px;color:var(--mut)}
-@media(max-width:820px){.dcs{gap:4px}.dcp{font-size:11.5px;padding:3px 8px 3px 6px}}
+/* ===== รายการหลัก: แยกยอดตามวันหมดอายุในแถวเดียว (เรียบ · ไม่แย่งความสนใจจากชื่อ/จำนวน) ===== */
+.dcs{display:flex;flex-wrap:nowrap;gap:5px;margin-top:6px;overflow:hidden}
+.dcp{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1;padding:4px 9px 4px 7px;border-radius:99px;background:#fff;border:1px solid var(--ln);color:#4b5262;white-space:nowrap}
+.dcp i{width:7px;height:7px;border-radius:50%;background:var(--c,#999)}
+.dcp em{font-style:normal;font-weight:700;color:#1f2430}.dcp em::before{content:" · ";font-weight:400;color:var(--mut)}.dcp em::after{content:" ชิ้น";font-weight:400;color:var(--mut)}
+.dcp.f{border-color:color-mix(in srgb,var(--c,#999) 60%,#fff)}
+.dcp.more{background:none;border-style:dashed;padding:4px 8px}
+@media(max-width:820px){.rw.mx .dt2{display:none}.dcp{font-size:11.5px;padding:3px 8px 3px 6px}}

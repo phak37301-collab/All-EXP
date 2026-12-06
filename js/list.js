@@ -49,11 +49,12 @@ function drawList(){
  const n={};GP.forEach(p=>n[p.k]=(n[p.k]||0)+1);let last=-1,h='';
  GP.forEach((p,i)=>{if(p.k!=last){last=p.k;h+=`<div class="grp" style="--c:${dc(p.d)}"><b>${NMB[p.k]}</b><span>${n[p.k]} รายการ</span></div>`}
   const cls=[...new Set(p.l.map(e=>e.claim).filter(x=>x&&x!='-'))];
-  h+=`<button class="rw ${SELB==p.b?'on':''}" style="--c:${dc(p.d)}" onclick="pickP(${i})"><div class="dn${String(p.d).length>3?' d4':String(p.d).length==3?' d3':''}" style="--c:${dc(p.d)}">${isNaN(p.d)?'–':p.d}<small>วัน</small></div><div class="nm2"><b>${esc(p.n)}</b><small><span class="bcx">${esc(p.b)} · </span>${p.l.length} ล็อต${p.q!=p.fq?' · รวม '+p.q+' ชิ้น':''}</small>${dch(p)}${cls.length?'<div class="mcs">'+cls.map(x=>clPill(x)).join('')+'</div>':''}</div><div class="bar2"><i style="width:${isNaN(p.d)?0:Math.max(4,Math.min(Math.max(p.d,0),30)/30*100)}%;background:${dc(p.d)}"></i></div><div class="dt2">${fd(p.l[0].due)}</div><div class="qt"><b>${p.fq}</b><small>ชิ้น</small>${p.q!=p.fq?`<em class="qtt">รวม ${p.q}</em>`:''}</div></button>`});
+  h+=`<button class="rw ${SELB==p.b?'on':''}${p.q!=p.fq?' mx':''}" style="--c:${dc(p.d)}" onclick="pickP(${i})"><div class="dn${String(p.d).length>3?' d4':String(p.d).length==3?' d3':''}" style="--c:${dc(p.d)}">${isNaN(p.d)?'–':p.d}<small>วัน</small></div><div class="nm2"><b>${esc(p.n)}</b><small><span class="bcx">${esc(p.b)} · </span>${p.l.length} ล็อต${p.q!=p.fq?' · รวม '+p.q+' ชิ้น':''}</small>${dch(p)}${cls.length?'<div class="mcs">'+cls.map(x=>clPill(x)).join('')+'</div>':''}</div><div class="bar2"><i style="width:${isNaN(p.d)?0:Math.max(4,Math.min(Math.max(p.d,0),30)/30*100)}%;background:${dc(p.d)}"></i></div><div class="dt2">${fd(p.l[0].due)}</div><div class="qt"><b>${p.fq}</b><small>ชิ้น</small></div></button>`});
  $('lst').innerHTML=h||`<div class="mut" style="padding:36px 0;text-align:center"><div style="font-size:48px;line-height:1.2">🐱</div>${!loaded?(BR?'กำลังโหลดข้อมูล…':'เลือกสาขาเพื่อเริ่มใช้งาน'):'ไม่พบรายการ'}</div>`;drawDetail()}
-function dch(p){ // แยกยอดตามวันหมดอายุ: เห็นทันทีว่าวันไหนมีกี่ชิ้น ไม่ต้องกดเข้าไปดู
+function dch(p){ // แยกยอดตามวันหมดอายุ (มือถือโชว์ 2 วันแรก · จอใหญ่ 3 วัน) ไม่ต้องกดเข้าไปดูทุกครั้ง
  const g={};p.l.forEach(e=>{const k=e.due||'';g[k]=(g[k]||0)+e.qty});const ks=Object.keys(g).sort();if(ks.length<2)return'';
- return `<div class="dcs">${ks.slice(0,3).map(k=>`<span class="dcp" style="--c:${dc(days(k))}"><i></i>${k?fd(k):'ไม่ระบุ'}<em>${g[k]}</em></span>`).join('')}${ks.length>3?`<span class="dcp more">+${ks.length-3} วันที่</span>`:''}</div>`}
+ const n=wide()?3:2,sd=k=>{if(!k)return'ไม่ระบุ';const f=fd(k);return f.slice(0,5)+'/'+f.slice(-2)};
+ return `<div class="dcs">${ks.slice(0,n).map((k,i)=>`<span class="dcp${i?'':' f'}" style="--c:${dc(days(k))}"><i></i>${sd(k)}<em>${g[k]}</em></span>`).join('')}${ks.length>n?`<span class="dcp more">+${ks.length-n}</span>`:''}</div>`}
 function pickP(i){SELB=GP[i].b;drawList();if(!wide())$('dt').showModal()}
 const alRefresh=()=>{if($('al').open)bellTap()}; // วาดรายการในหน้าต่างแจ้งเตือนใหม่เฉพาะตอนมันเปิดอยู่ ไม่เปิดเด้งขึ้นมาเอง
 let AL=[],ALBACK=0,ALM=0,ALS=new Set(),ALSUB='',ALBZ=0;
