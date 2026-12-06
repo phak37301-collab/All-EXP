@@ -3,6 +3,7 @@
    (สคริปต์ธรรมดา ไม่ใช่ ES module: ตัวแปร/ฟังก์ชันกลางใช้ร่วมกันทุกไฟล์)
    ============================================================ */
 let ALX=new Set(); // กลุ่มที่กางดูแต่ละล็อต (key = barcode|due|claim)
+const ALWD=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'],ALMO=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const alKey=g=>g.b+'|'+g.due+'|'+g.claim;
 const alRows=gs=>gs.flatMap(g=>g.rows);
 function alGroups(){ // รวมล็อตของสินค้าเดียวกัน + วันหมดอายุเดียวกัน (+สถานะเคลมเดียวกัน) เป็นการ์ดเดียว → ตัดออกครั้งเดียวได้
@@ -15,7 +16,8 @@ function bellTap(){ALM=0;ALS.clear();const th=TH[0];AL=alGroups();const rs=alRow
 function alDraw(){let h='',last=null; // แต่ละวันหมดอายุอยู่ในกรอบของตัวเอง (<section class="alg">) หัววันที่จึงไม่เลื่อนไปทับวันอื่น
  AL.forEach((g,i)=>{const d=days(g.due),n=g.rows.length,open=ALX.has(alKey(g));
   if(g.due!==last){if(last!==null)h+='</section>';last=g.due;const same=AL.filter(x=>x.due==g.due);
-   h+=`<section class="alg" style="--c:${dc(d)}"><div class="ald" style="--c:${dc(d)}"><b>${fd(g.due)}</b><span>${d<0?'เกินมา '+(-d)+' วัน':d==0?'วันนี้':'อีก '+d+' วัน'} · ${same.length} สินค้า · ${same.reduce((a,x)=>a+x.qty,0)} ชิ้น</span><button type="button" class="btn alt sm aldb" onclick="alDay('${g.due}')">เลือกทั้งวัน</button></div>`}
+   const dt=new Date(g.due+'T00:00:00'),rel=d<0?'เกินมา '+(-d)+' วัน':d==0?'วันนี้':'อีก '+d+' วัน';
+   h+=`<section class="alg" style="--c:${dc(d)}"><div class="ald" style="--c:${dc(d)}"><div class="aldc"><em>${ALMO[dt.getMonth()]||''}</em><b>${dt.getDate()||'–'}</b></div><div class="aldt"><b>${isNaN(dt)?'':'วัน'+ALWD[dt.getDay()]+' '}${fd(g.due)}</b><span><i>${rel}</i> · ${same.length} สินค้า · ${same.reduce((a,x)=>a+x.qty,0)} ชิ้น</span></div><button type="button" class="btn alt sm aldb" onclick="alDay('${g.due}')">เลือกทั้งวัน</button></div>`}
   h+=`<div class="ai${n>1?' mg':''}" style="--c:${dc(d)}" onclick="alRow(${i})"><i class="ack" aria-hidden="true"></i><div class="d">${Math.abs(d)}<small>${d<0?'เกินแล้ว':d==0?'วันนี้':'วัน'}</small></div><div class="t"><b>${esc(g.n)}</b><small>${esc(g.b)}${tabs().length>1?' · '+esc(g.rows[0].tab):''}</small>${n>1?`<div class="alc"><u>${n} ล็อต</u>${g.rows.map(e=>`<span>${e.qty}</span>`).join('')}</div>`:''}${g.claim?'<div style="margin-top:3px">'+clPill(g.claim)+'</div>':''}</div><div class="q">${g.qty}<small> ชิ้น</small></div>`+
    `<div class="ax">${n>1?`<button class="btn alt sm" onclick="alOpen(${i})">${open?'▴ ซ่อน':'✎ แก้ไข'}</button>`:`<button class="btn alt sm" onclick="alEdit(${i},0)">✎ แก้ไข / เคลม</button>`}<button class="btn del sm" onclick="alDel(${i})">🗑 ${n>1?'ตัดทั้งหมด':'ตัดออก'}</button></div>`+
    (n>1&&open?`<div class="aixs">${g.rows.map((e,j)=>`<div class="aix"><b>${e.qty} ชิ้น</b><small>${tabs().length>1?esc(e.tab):'แถว '+e.row}</small><button type="button" class="aixb" onclick="alEdit(${i},${j})" aria-label="แก้ไข">✎</button><button type="button" class="aixb rd" onclick="alDel1(${i},${j})" aria-label="ลบ">🗑</button></div>`).join('')}</div>`:'')+`</div>`});
