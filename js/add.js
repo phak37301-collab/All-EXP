@@ -67,8 +67,19 @@ function queue(silent){let b,item;
  Q.push({id:uid(),barcode:b,item,qty:q,due:d,claim:CLV,tab:$('tabSel').value||tabs()[0]||'',br:BR});D.db[b]=item;pushRc(b,item);SEL=null;
  $('bc').value=$('due').value='';$('qty').value=1;lookup();pv();QNEW=1;drawQ();bumpQ();if(!silent&&!matchMedia('(max-width:820px)').matches)toast('＋ พักไว้ในคิวแล้ว ('+Q.length+') · '+item+' · ยังไม่ได้บันทึกลงชีท');
  if(!silent&&matchMedia('(max-width:820px)').matches){const t=$('add');if(t){const y=t.getBoundingClientRect().top+scrollY-8;if(scrollY>y+40)scrollTo({top:Math.max(0,y),behavior:'smooth'})}}
- if(!silent){if(matchMedia('(max-width:820px)').matches){const a=document.activeElement;if(a&&a.blur)a.blur();if(VIA=='scan'&&S.autoScan!==false){VIA='';const n=Q.length;setTimeout(()=>{scan('add').then(()=>{if(stream)$('scmsg').textContent='เข้าคิวแล้ว '+n+' รายการ · สแกนชิ้นต่อไปได้เลย'})},350)}}else $('bc').focus({preventScroll:true})}
+ if(!silent){if(matchMedia('(max-width:820px)').matches){const a=document.activeElement;if(a&&a.blur)a.blur();if(VIA=='scan'&&S.autoScan!==false){VIA='';autoScanSoon(Q.length)}}else $('bc').focus({preventScroll:true})}
  return true}
+// เข้าคิวแล้วจะเปิดกล้องสแกนต่อ แต่รอ ~2 วิ ให้เปลี่ยนใจได้: แตะ/พิมพ์/เลื่อนที่อื่น = ยกเลิกเอง (แตะรายการได้เลยโดยไม่ต้องปิดกล้อง) · กด "สแกนเลย" = เปิดทันที
+let ASB=null,AST=0,ASX=null;
+function autoScanCancel(){clearTimeout(AST);AST=0;if(ASB){ASB.remove();ASB=null}if(ASX){['pointerdown','keydown'].forEach(t=>document.removeEventListener(t,ASX,true));ASX=null}}
+function autoScanSoon(n){autoScanCancel();
+ const b=document.createElement('div');b.id='asBar';b.setAttribute('role','status');
+ b.innerHTML='<span class="asT">📷 เข้าคิวแล้ว '+n+' รายการ · กำลังเปิดกล้องสแกนต่อ…</span><button type="button" class="asN">สแกนเลย</button><button type="button" class="asX">ไม่ต้อง</button><i class="asP"></i>';
+ document.body.appendChild(b);ASB=b;
+ const run=()=>{autoScanCancel();scan('add').then(()=>{if(stream)$('scmsg').textContent='เข้าคิวแล้ว '+n+' รายการ · สแกนชิ้นต่อไปได้เลย'})};
+ b.querySelector('.asN').onclick=run;b.querySelector('.asX').onclick=autoScanCancel;
+ ASX=e=>{if(!b.contains(e.target))autoScanCancel()};['pointerdown','keydown'].forEach(t=>document.addEventListener(t,ASX,true));
+ AST=setTimeout(run,2000)}
 function bumpQ(){const c=$('qcnt');if(!c)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
 const pendingItem=()=>!!SEL||!!($('nmIn')&&$('nmIn').value.trim());
 function qLbl(){const n=Q.length,c=n+(pendingItem()?1:0),b=$('qnow'),bar=$('qbar');if($('qcnt'))$('qcnt').textContent=n;

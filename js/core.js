@@ -2,8 +2,7 @@
    js/core.js — ค่าตั้งต้น · ธีม · ตัวแปรกลาง · ตัวช่วยพื้นฐาน (toast, ask, W)
    (สคริปต์ธรรมดา ไม่ใช่ ES module: ตัวแปร/ฟังก์ชันกลางใช้ร่วมกันทุกไฟล์)
    ============================================================ */
-(()=>{ // iPhone: กันแตะสองทีซูม + กันบีบนิ้วซูมทั้งหน้า (ช่องกรอกยังเลือกข้อความได้)
- let lt=0;document.addEventListener('touchend',e=>{const n=Date.now(),t=e.target;if(n-lt<350&&!(t.closest&&t.closest('input,textarea,select,[contenteditable]')))e.preventDefault();lt=n},{passive:false});
+(()=>{ // iPhone: กันบีบนิ้วซูมทั้งหน้า · (การกันแตะสองทีซูมทำใน CSS ด้วย touch-action:manipulation แล้ว — เคยกันด้วย JS แต่ทำให้แตะปุ่มเร็วๆ ไม่ติด)
  ['gesturestart','gesturechange','gestureend'].forEach(g=>document.addEventListener(g,e=>e.preventDefault()));
  document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.scale&&e.scale!==1)e.preventDefault()},{passive:false})})();
 const CFG=window.APP_CONFIG||{},$=id=>document.getElementById(id),API=CFG.apiUrl||'',ls=k=>localStorage.getItem(k)||'';
