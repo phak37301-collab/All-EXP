@@ -132,3 +132,17 @@ dialog#dt[open]{display:flex;flex-direction:column;max-height:88dvh}
 .syE button{margin-top:8px;width:100%;border:0;border-radius:12px;padding:9px;background:#b3202c;color:#fff;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
 #lg .xcw+*{padding-right:0}
 #lgA h3,#lgA h3+.mut{padding-right:50px}
+
+/* ===== แจ้งเตือน: รวมล็อตวันหมดอายุเดียวกัน ===== */
+.ald{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:2;margin:12px 0 8px;padding:7px 12px;border-radius:12px;border-left:5px solid var(--c,#999);background:color-mix(in srgb,var(--c,#999) 12%,#fff)}
+.ald:first-child{margin-top:2px}
+.ald b{font-size:15px}.ald span{flex:1;color:var(--mut);font-size:12.5px}
+.ald .aldb{display:none;flex:none}#al.sel .ald .aldb{display:inline-flex}
+.alc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px;font-size:13px}
+.alc span{background:#fff;border:1px solid color-mix(in srgb,var(--c,#999) 45%,#fff);border-radius:8px;padding:0 8px;font-weight:600}
+.alc i{font-style:normal;color:var(--mut)}.alc em{font-style:normal;color:var(--mut);margin-left:4px}
+.aixs{flex-basis:100%;display:grid;gap:6px;padding:4px 0 4px 66px}
+.aix{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:6px 8px 6px 12px}
+.aix b{flex:1}.aix small{color:var(--mut)}
+.aixb{flex:none;width:36px;height:34px;border:0;border-radius:10px;background:var(--tint);cursor:pointer;font-size:15px}.aixb.rd{background:#fde7ea}
+#al.sel .ai .aixs{display:none}

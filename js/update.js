@@ -28,7 +28,8 @@ window.UPD=(()=>{
   try{await Promise.all(changed.map(u=>fetch(u,{cache:'reload'})))}catch(e){}   // ดึงไฟล์ใหม่ลงแคชก่อน แล้วค่อยโหลดหน้าใหม่
   location.reload()};
  async function check(manual){
-  if(!base){if(manual)toast('ยังเตรียมตรวจอัปเดตไม่เสร็จ ลองอีกครั้งในสักครู่');return}
+  if(!base&&manual){toast('กำลังเตรียมตรวจอัปเดต…');await init()}
+  if(!base){if(manual)toast('ตรวจอัปเดตไม่ได้ (ออฟไลน์หรือเซิร์ฟเวอร์ไม่ตอบ)');return}
   if(busy)return;busy=true;
   try{
    const res=await Promise.all(Object.keys(base).map(u=>sum(u,'no-cache').then(h=>[u,h],()=>[u,null])));
@@ -37,8 +38,10 @@ window.UPD=(()=>{
    lastChk=Date.now();changed=ok.filter(([u,h])=>h!==base[u]).map(x=>x[0]);
    if(changed.length){if(manual)snoozeTo=0;show()}else{if(bar)bar.classList.remove('on');if(manual)toast('เป็นเวอร์ชันล่าสุดแล้ว ✓')}
   }finally{busy=false}}
- async function init(){try{const us=urls(),hs=await Promise.all(us.map(u=>sum(u,'force-cache')));base=Object.fromEntries(us.map((u,i)=>[u,hs[i]]));setTimeout(()=>check(),15e3)}catch(e){base=null}}
- if(document.readyState==='complete')setTimeout(init,3000);else addEventListener('load',()=>setTimeout(init,3000));
+ async function init(first){ // ไฟล์ไหนโหลดไม่ได้ (เช่น 404) ข้ามไป ไม่ล้มทั้งระบบ · ลองใหม่ได้เมื่อกด "ตรวจตอนนี้"
+  try{const us=urls(),hs=await Promise.all(us.map(u=>sum(u,'force-cache').catch(()=>null))),b={};us.forEach((u,i)=>{if(hs[i]!==null)b[u]=hs[i]});
+   if(!Object.keys(b).length)throw 0;base=b;if(first)setTimeout(()=>check(),15e3)}catch(e){base=null}}
+ if(document.readyState==='complete')setTimeout(()=>init(1),3000);else addEventListener('load',()=>setTimeout(()=>init(1),3000));
  setInterval(()=>{if(document.visibilityState==='visible'&&base&&Date.now()-lastChk>EVERY-5e3)check()},60e3);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&base&&Date.now()-lastChk>5*60e3)check()});
  addEventListener('online',()=>{if(base)check()});
