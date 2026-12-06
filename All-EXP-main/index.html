@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><link rel="preload" as="image" href="Logo.gif">
+<meta name="theme-color" content="#fff0f6">
+<meta name="description" content="ตรวจและจัดการสต็อกวันหมดอายุ สแกนบาร์โค้ด แจ้งเตือนสินค้าใกล้หมด แยกตามสาขา">
+<meta name="application-name" content="สต็อกวันหมดอายุ"><meta name="apple-mobile-web-app-title" content="ระบบจัดการสินค้าหมดอายุ"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="สต็อกวันหมดอายุ"><meta property="og:locale" content="th_TH">
+<meta property="og:title" content="สต็อกวันหมดอายุ"><meta property="og:description" content="สแกนบาร์โค้ด เช็กวันหมดอายุ แยกตามสาขา">
+<meta property="og:url" content="https://phak37301-collab.github.io/All-EXP/"><meta property="og:image" content="https://phak37301-collab.github.io/All-EXP/og.png?v=2"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="สต็อกวันหมดอายุ">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="สต็อกวันหมดอายุ"><meta name="twitter:description" content="สแกนบาร์โค้ด เช็กวันหมดอายุ แยกตามสาขา"><meta name="twitter:image" content="https://phak37301-collab.github.io/All-EXP/og.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>สต็อกวันหมดอายุ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap">
+<script src="config.js"></script>
+<!-- CSS แยกตามหน้า/ฟีเจอร์ — ลำดับสำคัญ: ไฟล์ล่างชนะไฟล์บนถ้ากฎซ้ำกัน (อย่าสลับ) -->
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/list.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/scan.css">
+<link rel="stylesheet" href="css/add.css">
+<link rel="stylesheet" href="css/loader.css">
+<link rel="stylesheet" href="css/dialogs.css">
+<link rel="stylesheet" href="css/stats.css">
+<link rel="stylesheet" href="css/sales.css">
+<link rel="stylesheet" href="css/report.css">
+<link rel="stylesheet" href="css/update.css">
+</head>
+<body>
+<div id="bar"></div>
+<button class="bell fs" id="belS" onclick="bellTap()" aria-label="แจ้งเตือน"><svg class="i" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg><b class="bn">0</b></button><div id="prn"></div><button id="navTab" onclick="navTog()" title="แสดงเมนู" aria-label="แสดงเมนู"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+<div id="shell"><nav id="nav"><div class="navin"><button class="lgb" id="lgb" onclick="bmenu()" aria-label="เมนูสาขา">B</button>
+ <button data-p="add" title="เพิ่มสินค้า"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>เพิ่มสินค้า</span></button><button data-p="sales" title="ยอดขาย &amp; เทียบ SAP"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM8.5 8h7M8.5 12h7"/></svg><span>ยอดขาย</span></button><button data-p="stat" title="สถิติและรายงาน"><svg class="i" viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg><span>สถิติ</span></button><button data-p="list" class="on" title="รายการ"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>รายการ</span></button><button data-p="set" class="nset" title="ตั้งค่า"><svg class="i" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>ตั้งค่า</span></button><button class="ncl" onclick="navTog()" title="ซ่อนเมนู" aria-label="ซ่อนเมนู"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div></nav>
+<div id="main">
+<header id="appTop"><button class="bell fl" id="belF" onclick="bellTap()" aria-label="แจ้งเตือน"><svg class="i" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg><b class="bn">0</b></button>
+<div class="atTrack" aria-hidden="true"><span class="dg d1" onclick="bark(this)"><i><img src="Logo.gif" alt="" draggable="false" onerror="this.replaceWith('🐈')"></i></span><span class="dg d2" onclick="bark(this)"><i>🐈‍⬛</i></span><span class="dg d3" onclick="bark(this)"><i>🐱</i></span><span class="dg d4" onclick="bark(this)"><i>🐈</i></span></div>
+<div class="atRow"><button class="atLogo" onclick="flipStyle()" aria-label="สลับสไตล์ น่ารัก/เท่">🐱</button><button class="atBr" onclick="bmenu()" aria-label="เปลี่ยนสาขา"><small>สาขาที่ใช้งาน</small><b class="brl">สาขา</b></button>
+<div class="atHi"><b id="atHi"></b><span class="atDate" id="atDate"></span></div>
+<div class="atInfo" id="atInfo" aria-live="polite"><div class="atChips" id="atChips"></div></div></div></header>
+<section id="list"><div class="mtop"><button class="chipb" onclick="bmenu()"><i class="gdot"></i><span class="brl">สาขา</span> ▾</button><button class="bell m" onclick="bellTap()" aria-label="แจ้งเตือน"><svg class="i" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg><b class="bn">0</b></button></div>
+<div class="lgrid"><div>
+ <div class="hdr"><div class="ht"><h1>รายการทั้งหมด</h1><div class="mut" id="lsub"></div></div>
+  <div class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" name="stock-search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="ค้นหาหรือยิงบาร์โค้ด" oninput="drawList()"><button class="sb" onclick="scan('find')" aria-label="สแกนค้นหา"><em class="em">📷</em></button></div>
+  <button class="bell d" onclick="bellTap()" aria-label="แจ้งเตือน"><svg class="i" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg><b class="bn">0</b></button></div>
+ <div class="cc"><div class="ccl"><b>ชิ้นที่จะหมดอายุใน 8 วันข้างหน้า</b><span id="c8t"></span></div><div class="cbs" id="c8"></div></div>
+ <div class="tabs" id="tabs"></div><div class="fbx" id="fb1"></div><div id="lst"></div></div>
+ <aside id="dp"></aside></div></section>
+<section id="add" class="hide"><div class="ph"><div class="ahLogo" onclick="flipStyle()" aria-hidden="true"><img src="Logo.gif" alt="" draggable="false" onerror="this.replaceWith(document.createTextNode('🐱'))"></div><div class="ahT"><h1>เพิ่มสินค้า</h1><div class="mut">สแกนหรือพิมพ์ชื่อ แล้วเข้าคิวบันทึกทีเดียว</div><div class="ahRow"><button type="button" class="ahBr" onclick="bmenu()" aria-label="เปลี่ยนสาขา"><i class="gdot"></i><span class="brl">สาขา</span> ▾</button><span class="ahChip" id="ahDt"></span><button type="button" class="ahChip ahQ" id="ahQn" onclick="toQ()"></button></div></div></div><div class="sq"><div>
+ <div class="stepc"><div class="sh"><i>1</i><b>สินค้า</b></div>
+  <div class="row"><input id="bc" class="bcin" name="stock-item" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore autocomplete="off" placeholder="สแกน หรือพิมพ์ชื่อ/บาร์โค้ด" oninput="SEL=null;SI=0;VIA='';lookup()"><button class="btn fit" type="button" style="padding:15px 16px" onclick="scan('add')" aria-label="สแกนบาร์โค้ด"><i class="ci">📷</i><span> สแกน</span></button></div>
+  <div id="sug"></div><div id="pk" class="pk hide"></div><div id="rc"></div></div>
+ <div class="stepc"><div class="sh"><i>2</i><b>จำนวนและวันหมดอายุ</b></div>
+  <div class="two"><div><label for="qty" style="margin-top:0">จำนวน</label><div class="qs2"><button onclick="qa(-1)">−</button><input id="qty" type="number" inputmode="numeric" enterkeyhint="next" min="1" value="1"><button onclick="qa(1)">＋</button></div></div>
+  <div><label for="due" style="margin-top:0">วันหมดอายุ</label><div class="row"><input id="due" name="stock-due" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="" oninput="pv()"><label class="btn alt fit" style="margin:0;position:relative;padding:12px 14px">📅<input type="date" onchange="dp(this)" style="position:absolute;inset:0;opacity:0;width:100%;padding:0"></label></div></div></div>
+  <div class="dpv" id="dpv"></div><div class="chips qkc"><span class="mut" style="align-self:center;font-size:13px">จำนวนด่วน</span><button type="button" class="chip rcb qk" onclick="$('qty').value=6">6</button><button type="button" class="chip rcb qk" onclick="$('qty').value=12">12</button><button type="button" class="chip rcb qk" onclick="$('qty').value=18">18</button><button type="button" class="chip rcb qk" onclick="$('qty').value=24">24</button><button type="button" class="chip rcb qk" onclick="$('qty').value=36">36</button><button type="button" class="chip rcb qk" onclick="$('qty').value=48">48</button><button type="button" class="chip rcb qk" onclick="$('qty').value=72">72</button><button type="button" class="chip rcb qk" onclick="$('qty').value=96">96</button></div><div class="mut hint">วันหมดอายุพิมพ์เร็วได้ เช่น 14.2.26 หรือ 1402 (ไม่ใส่ปี = ปีนี้) หรือกดไอคอนปฏิทิน · กด Enter เพื่อเข้าคิว</div></div>
+ <div class="stepc"><div class="sh"><i>3</i><b>สถานะเคลม</b></div><div class="chips" id="cl"></div>
+  <div id="tabRow" class="hide"><label for="tabSel">บันทึกลงชีท</label><select id="tabSel"></select></div></div>
+ <div class="acts" id="qacts"><button type="button" class="qTab" id="qTab" onclick="qSlide()" aria-label="เปิด/ซ่อนปุ่มลัด สแกน ถัดไป บันทึก"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="btn alt big" id="qscan" onclick="scan('add')" aria-label="สแกน"><i>📷</i><span class="s">สแกน</span></button><button class="btn big" id="qnow" onclick="W(this,saveAll)"><i>💾</i><span class="f">บันทึกชิ้นนี้เลย</span><span class="s">บันทึก</span></button><button class="btn alt big" id="qadd" onclick="queue()"><i>＋</i><span class="f">เพิ่มชิ้นถัดไป</span><span class="s">ถัดไป</span></button></div>
+ <div class="mut hint" id="qhint" style="text-align:center">💾 บันทึกชิ้นนี้ลงชีททันที · ＋ เพิ่มชิ้นถัดไป = พักไว้ในคิวก่อน แล้วบันทึกรวมทีเดียว</div></div>
+ <div class="card qcard e0" id="qcard"><h3>🧾 คิวรอบันทึก <small id="qn"></small></h3><div id="ql"></div><button class="btn big" id="qs" onclick="W(this,saveAll)">บันทึกทั้งหมดเข้าชีต</button></div></div></section>
+<section id="sales" class="hide"><div class="ph"><h1>ยอดขาย &amp; เทียบ SAP</h1><div class="mut">นำเข้ายอดขาย (เลือกรายการได้) → สรุป → ตัดสต็อกตามล็อต / เทียบกับ SAP → ปรับยอดให้ตรง</div></div>
+<div class="tabs" id="sxTabs"></div><div id="sxBody"></div></section>
+<section id="stat" class="hide"><div class="ph"><h1>สถิติและรายงาน</h1><div class="mut">แตะการ์ด แท่งกราฟ หรือแถวสินค้า เพื่อดูรายการข้างใน</div></div>
+<div id="bn" class="hide"><b id="bn1"></b><i id="bn2"></i><i id="bnA"></i></div>
+<div class="kp2" id="kp2"></div>
+<div class="sgr"><div class="card"><div class="ch"><h3>สถานะสต็อก</h3><small class="mut">แตะเพื่อดูรายการ</small></div><div id="stBar" class="stBar"></div><div id="stLg" class="stLg"></div></div>
+<div class="card"><div class="ch"><h3>หมดอายุรายเดือน</h3><small class="mut">ชิ้น · แตะแท่งกราฟ</small></div><div id="bars" class="mbars"></div></div></div>
+<div class="card"><div class="ch"><h3>ต้องจัดการก่อน</h3><button class="chipb" onclick="jumpList('urg')">ดูทั้งหมด ›</button></div><div id="topl" class="topl"></div></div>
+<h3 class="sech">ออกรายงาน</h3>
+ <div class="row noprint" style="margin-bottom:12px"><select id="f2" onchange="drawRep();drawExtra()"></select><button class="btn alt fit" id="bCsv" onclick="csv()">CSV</button><button class="btn alt fit" id="bXls" onclick="xls()">Excel</button><button class="btn fit" id="bPrn" onclick="printRep()">พิมพ์ / PDF</button></div>
+ <div class="rsel noprint" id="rsel"></div>
+ <div class="card fbx" id="fb2"></div>
+ <div class="card"><div class="row" id="sum" style="flex-wrap:wrap;margin-bottom:10px"></div><div class="dsk" style="overflow-x:auto"><table id="tb"></table></div><div class="mob" id="tbc"></div></div>
+</section>
+<section id="set" class="hide"><div class="ph"><button class="chipb" onclick="go('list')">← กลับ</button><h1 style="margin-top:14px">ตั้งค่า</h1></div>
+ <div id="setb" class="sgrid"></div>
+ <div class="card" style="margin-top:14px"><h3>🔐 จัดการสาขา (แอดมิน)</h3>
+  <div class="row"><input id="adm" class="pwm" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="รหัสแอดมิน (ครั้งแรก: ตั้งรหัสใหม่ 4 ตัวขึ้นไป)"><button class="btn fit" onclick="W(this,admLoad)">เข้าสู่โหมดแอดมิน</button></div>
+  <div class="mut" style="margin-top:8px;font-size:13px">ลืมรหัสแอดมิน: เข้าหน้าระบบ จากนั้นกลับมากรอกรหัสใหม่ที่ช่องนี้</div><div id="brs"></div></div>
+</section>
+</div></div>
+
+<div id="sy" popover="manual" role="status" aria-live="polite"></div>
+<dialog id="hsD"><div class="xcw"><button type="button" class="xcl" onclick="$('hsD').close()" aria-label="ปิด">✕</button></div><div class="hsH"><b>📜 ประวัติการใช้งาน</b></div><div class="hsF"><select id="hsB" onchange="HS.k=this.value;hsLoad(0)"></select><div class="hsA" id="hsA"></div><div class="hsQ"><input id="hsQ" type="search" placeholder="ค้นหา ชื่อสินค้า / บาร์โค้ด / ชื่อผู้ใช้ / รหัสเครื่อง" autocomplete="off" onkeydown="if(event.key=='Enter'){HS.q=this.value.trim();hsLoad(0)}"><button type="button" class="btn fit" onclick="HS.q=$('hsQ').value.trim();hsLoad(0)">ค้นหา</button></div><div class="mut" id="hsS" style="font-size:13px"></div></div><div id="hsL"></div><button type="button" class="btn alt big hide" id="hsMore" style="margin-top:8px" onclick="hsLoad(1)">โหลดเพิ่ม</button></dialog>
+<dialog id="trD"><div class="xcw"><button type="button" class="xcl" onclick="$('trD').close()" aria-label="ปิด">✕</button></div><b style="font-size:18px">🗑 ถังขยะ</b><div class="mut" style="margin:2px 0 10px">รายการที่ลบล่าสุดของสาขานี้ · กด ↩ เพื่อใส่กลับในชีต</div><div id="trL" style="display:grid;gap:8px;max-height:52vh;overflow:auto"></div></dialog>
+<dialog id="ed"><div class="xcw"><button type="button" class="xcl" onclick="ed.close()" aria-label="ปิด">✕</button></div><b id="edN"></b><label>จำนวน</label><input id="edQ" type="number" inputmode="numeric"><label>วันหมดอายุ</label><input id="edD" type="date"><label>สถานะเคลม</label><div class="chips" id="edC"></div>
+ <div class="row" style="margin-top:14px"><button class="btn alt" onclick="ed.close()">ยกเลิก</button><button class="btn" onclick="W(this,saveEdit)">บันทึกการแก้ไข</button></div></dialog>
+<dialog id="lg" class="lgd"><div class="in"><div class="xcw"><button type="button" class="xcl" onclick="$('lg').close()" aria-label="ปิด">✕</button></div>
+ <div id="lgA"><h3 style="margin:0 0 4px;font-size:21px">เลือกสาขา</h3><div class="mut" style="margin-bottom:14px">แตะสาขาที่ต้องการใช้งาน</div><div id="brL" class="brl2"></div><button class="btn alt big" style="margin-top:14px" onclick="$('lg').close();go('set')">ตั้งค่าแอดมิน</button></div>
+ <div id="lgB" class="hide"><button class="chipb" onclick="pinBack()">← เปลี่ยนสาขา</button><h3 id="pinN" style="margin:14px 0 2px;font-size:21px;text-align:center"></h3><div class="mut" id="pinH" style="text-align:center">ใส่รหัส 4 หลัก</div>
+  <div id="pinP"><div class="pdots" id="pdots"><i></i><i></i><i></i><i></i></div><div id="pinE" style="min-height:22px;color:#c8102e;text-align:center;font-size:14px"></div><div class="pad" id="pad"></div></div>
+  <div id="pinT" class="hide"><input id="pw" class="pwm" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="รหัสสาขา" style="margin-top:14px"><div id="pinE2" style="min-height:22px;color:#c8102e;font-size:14px;margin-top:6px"></div><button class="btn big" style="margin-top:6px" onclick="W(this,()=>tryLogin($('pw').value))">เข้าใช้งาน</button></div>
+  <div style="text-align:center;margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="chipb" id="pinM" onclick="pinMode(!PTXT)">ใช้รหัสแบบตัวอักษร</button><button class="chipb" onclick="$('lg').close();go('set')">🔑 ลืมรหัส?</button></div><div class="mut" style="text-align:center;font-size:13px;margin-top:10px">ลืมรหัส: ให้หัวหน้า/แอดมินเข้า ตั้งค่า › จัดการสาขา แล้วกด 🎲 สุ่ม PIN ใหม่ จากนั้นแจ้งพนักงาน</div></div>
+</div></dialog>
+<div id="rail" role="group" aria-label="เมนูลัด"><button class="rTab" type="button" onclick="railSlide()" aria-label="ซ่อนหรือแสดงเมนูลัด"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="rCol"><div class="rSub"><button type="button" onclick="railGo('find')">🔎 สแกนค้นหา</button><button type="button" onclick="railGo('add')">➕ สแกนเพิ่ม</button><button type="button" onclick="railGo('type')">⌨️ พิมพ์เพิ่ม</button></div><button class="rT t1" type="button" onclick="railScan()" aria-label="สแกน"><i>📷</i>สแกน</button><button class="rT t2" type="button" data-p="list" onclick="go('list')"><i>📋</i>รายการ</button><button class="rT t3" type="button" data-p="stat" onclick="go('stat')"><i>📊</i>สถิติ</button><button class="rT t4" type="button" data-p="set" onclick="go('set')"><i>⚙️</i>ตั้งค่า</button></div></div>
+<div id="camF" role="group" aria-label="ปุ่มสแกนลอย"><button class="camTab" type="button" onclick="camSlide()" aria-label="ซ่อนหรือแสดงปุ่มสแกน"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="camW"><div class="camMenu"><button type="button" onclick="camGo('find')"><span>ค้นหา</span><i><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></i></button><button type="button" onclick="camGo('add')"><span>เพิ่มสินค้า</span><i><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></button></div><button class="camMain" type="button" onclick="camTap()" aria-label="สแกนบาร์โค้ด" aria-expanded="false"><svg class="i cm" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg><svg class="i xx" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+<dialog id="sc" class="scan">
+ <div class="row" style="margin-bottom:10px"><div style="font-weight:600"><i class="dot" id="sdot" style="--c:var(--ac2)"></i><span id="sst">กำลังสแกน</span></div>
+  <button class="ib fit" id="bp" onclick="toggleBeep()" aria-label="เปิดปิดเสียงบี๊บ">🔊</button><button class="ib fit hide" id="tq" onclick="torch()" aria-label="ไฟฉาย">🔦</button><button class="ib fit xr" onclick="stopScan()" aria-label="ปิดกล้อง">✕</button></div>
+ <div class="seg"><button data-m="add" class="on" onclick="setMode('add')">เพิ่มสินค้า</button><button data-m="find" onclick="setMode('find')">ค้นหา</button></div>
+ <div class="vw" id="vw" onclick="focusTap(event)"><video id="vid" playsinline muted autoplay></video><b class="cn a"></b><b class="cn b"></b><b class="cn c"></b><b class="cn d"></b><i class="sl"></i><i class="fr" id="fr"></i><div class="vwld"><div class="ldrFr" aria-hidden="true"><img src="Logo.gif" alt="" draggable="false" onerror="this.replaceWith(document.createTextNode('🐱'))"></div><small>กำลังเปิดกล้อง</small></div></div>
+ <div class="row" id="zm" style="justify-content:center;margin-top:10px"></div>
+ <div class="mut" id="scmsg" style="margin:6px 0;min-height:22px;text-align:center"></div>
+ <div class="row"><label class="btn alt" for="pic" style="text-align:center">ถ่ายรูปแทน</label><button class="btn hide" id="addNew">เพิ่มสินค้านี้</button></div>
+ <input id="pic" type="file" accept="image/*" capture="environment" class="hide" onchange="scanPic(this)"></dialog>
+<dialog id="bm"><div class="xcw"><button type="button" class="xcl" onclick="$('bm').close()" aria-label="ปิด">✕</button></div><b id="bmt" style="font-size:18px"></b><div class="mut" style="margin-bottom:12px">เมนูสาขาและระบบ</div>
+ <button class="btn alt big" style="margin-top:8px" onclick="$('bm').close();openBr()">⇄ สลับสาขา</button><button class="btn alt big" style="margin-top:8px" onclick="$('bm').close();go('set')">⚙ ตั้งค่า</button>
+ <button class="btn alt big" id="bmw" style="margin-top:8px" onclick="$('bm').close();askWho()"></button><button class="btn alt big" style="margin-top:8px" onclick="$('bm').close();load()">↻ รีเฟรชข้อมูล</button><button class="btn alt big" style="margin-top:8px" onclick="$('bm').close();openTrash()">🗑 ถังขยะ (กู้คืนที่ลบ)</button><button class="btn alt big" style="margin-top:8px" onclick="$('bm').close();openSheet()">📄 เปิดชีต Google</button>
+ <button class="btn del big" style="margin-top:8px" onclick="$('bm').close();logout()">ออกจากสาขานี้</button></dialog>
+<dialog id="whD"><div class="xcw"><button type="button" class="xcl" onclick="skipWho()" aria-label="ปิด">✕</button></div><b style="font-size:18px">👤 ใครใช้เครื่องนี้?</b><div class="mut" style="margin:4px 0 12px">ชื่อนี้จะบันทึกในประวัติทุกครั้งที่เพิ่ม แก้ไข หรือลบ (รหัสเครื่องนี้คือ <b id="whDev"></b>)</div><input id="whI" maxlength="24" placeholder="เช่น สมชาย / ต้น" autocomplete="off" onkeydown="if(event.key=='Enter')saveWho()"><button class="btn big" style="margin-top:12px" onclick="saveWho()">บันทึกชื่อ</button></dialog>
+<dialog id="dt"><div class="xcw"><button type="button" class="xcl" onclick="$('dt').close()" aria-label="ปิด">✕</button></div><div id="dtb"></div></dialog>
+<dialog id="cf" class="cfd"><div class="in"><div class="cfI" id="cfI">❓</div><h3 id="cfT"></h3><div class="mut" id="cfB"></div><div class="cfb" id="cfBtns"></div></div></dialog>
+<dialog id="al" class="pop"><div class="in"><div class="alh"><i class="alI">🔔</i><div class="alTt"><b id="alT"></b><small id="alS2"></small></div><button class="btn alt sm hide" id="alSel" onclick="alMode()">เลือก</button><button class="ib xr" onclick="$('al').close()" aria-label="ปิด">✕</button></div><div id="alL"></div><div class="alBar hide" id="alBar"><button class="btn alt" id="alAllC" onclick="alPickAll()">เลือกทั้งหมด</button><button class="btn del" id="alDelB" onclick="alDelSel()" disabled>🗑 ลบ <b>0</b> ล็อต</button></div><button class="btn alt big" id="alAllB" onclick="alAll()">ดูทั้งหมดในรายการ</button></div></dialog>
+<div id="qbar" class="hide"><button class="qi" onclick="toQ()" aria-label="เปิดดูคิวทั้งหมด"><span class="qcnt" id="qcnt">0</span><span class="qtx"><b>คิวรอบันทึก <em>แตะเพื่อดู ▴</em></b><small id="qbn"></small></span></button><button class="btn" onclick="W(this,saveAll)">บันทึกทั้งหมด</button></div>
+<dialog id="qd" class="qsheet"><div class="qgrab"></div><div class="qdh"><b>🧾 คิวรอบันทึก <small id="qdn"></small></b><button class="ib fit xr" onclick="$('qd').close()" aria-label="ปิด">✕</button></div><div id="qdl"></div><div class="qdf"><button class="btn alt" onclick="$('qd').close()">＋ เพิ่มชิ้นถัดไป</button><button class="btn" id="qds" onclick="W(this,async()=>{await saveAll();if(!Q.length&&$('qd').open)$('qd').close()})">บันทึกทั้งหมด</button></div></dialog>
+<div id="ldr" popover="manual" role="status" aria-live="polite"><div class="ldrBox"><div class="ldrFr" aria-hidden="true"><img src="Logo.gif" alt="" draggable="false" onerror="this.replaceWith(document.createTextNode('🐱'))"></div><div class="ldrTx"><span id="ldrTx">กำลังโหลด</span><span class="ldrDots"><b>.</b><b>.</b><b>.</b></span></div><div class="ldrSub" id="ldrSub">รอสักครู่นะครับ ไม่ต้องกดซ้ำ</div></div></div>
+<div id="toast"></div>
+<!-- JS แยกตามหน้าที่ — สคริปต์ธรรมดาใช้ตัวแปรกลางร่วมกัน ลำดับสำคัญ (ดู README.md) · update.js ท้ายสุด = ตรวจเวอร์ชันใหม่ให้เอง -->
+<script src="js/core.js"></script>
+<script src="js/net.js"></script>
+<script src="js/login.js"></script>
+<script src="js/list.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/detail.js"></script>
+<script src="js/report.js"></script>
+<script src="js/add.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/scan.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/sales.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/update.js"></script>
+</body>
+</html>
