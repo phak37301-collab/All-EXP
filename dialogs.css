@@ -1,0 +1,161 @@
+/* ============================================================
+   css/dialogs.css — ป๊อปอัปทั้งหมด · แจ้งเตือน · PIN · แถบสถานะบันทึก
+   ลำดับกฎในไฟล์นี้คงตามลำดับเดิม (กฎที่ซ้ำกันกฎล่างสุดชนะ)
+   ============================================================ */
+dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,420px);color:var(--ink)}
+dialog::backdrop{background:#1c224066}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;display:none;z-index:9}
+@media(max-width:760px){
+dialog:not(.scan){width:100vw;max-width:100vw;margin:auto 0 0;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+#toast{bottom:calc(78px + env(safe-area-inset-bottom));max-width:90vw;text-align:center}
+}
+@media(max-width:820px){
+#toast{bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+dialog[open]{animation:dpop .18s ease}
+@keyframes dpop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){
+dialog[open]{animation:none}
+}
+dialog.cfd,dialog.pop{padding:0!important}
+dialog.cfd{width:min(92vw,400px)}
+.cfI{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:var(--tint);margin-bottom:12px}
+.cfd.danger .cfI{background:#fdecee}
+.cfd h3{margin:0 0 6px;font-size:19px}
+.cfd .mut{font-size:14.5px;line-height:1.6}
+.cfb{display:flex;gap:10px;margin-top:22px}
+.cfb .btn{flex:1;padding:13px 14px;white-space:nowrap}
+.alh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.alh b{flex:1;font-size:17px}
+#alL{max-height:52vh;overflow:auto;margin:0 -6px}
+@media(min-width:761px){
+dialog.pop{width:min(92vw,400px);margin:76px 28px auto auto}
+}
+@media(max-width:760px){
+.cfb{flex-direction:column-reverse}
+.cfb .btn{flex:none;width:100%}
+}
+dialog.lgd{padding:0!important;width:min(92vw,380px)}
+.brl2{display:grid;gap:10px;max-height:52vh;overflow:auto}
+.bk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:var(--tint);border-radius:18px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.bk:hover{border-color:var(--ac)}
+.bk.cur{border-color:var(--ac);background:#fff}
+.bk .bi{width:42px;height:42px;border-radius:14px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.bk b{flex:1;min-width:0}
+.bk small{color:var(--mut);flex:none}
+.pdots{display:flex;gap:16px;justify-content:center;margin:20px 0 8px}
+.pdots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);transition:.12s}
+.pdots i.on{background:var(--ac);border-color:var(--ac);transform:scale(1.15)}
+.pdots.shake{animation:shk .35s}
+@keyframes shk{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:290px;margin:6px auto 0}
+.pad button{height:62px;border:0;border-radius:20px;background:var(--tint);font:600 24px "IBM Plex Sans Thai",sans-serif;color:var(--ink);cursor:pointer}
+.pad button:active{background:var(--ac);color:#fff}
+.pad button.x{background:none;font-size:20px}
+@media(prefers-reduced-motion:reduce){
+.pdots.shake{animation:none}
+}
+.ai .ax{flex-basis:100%;display:flex;gap:8px;padding:2px 0 6px 66px}
+#qbar .qi{flex:1;min-width:0;text-align:left;border:0;background:none;color:#fff;font:inherit;cursor:pointer;padding:0}
+#qbar .qi b{display:block;font-size:14px}
+#qbar .qi small{opacity:.75;font-size:12px}
+@media(max-width:820px){
+/* v6.1: every popup centered on phone (branch picker, menu, edit, confirm, alerts, detail) */
+ dialog:not(.scan){width:calc(100vw - 24px);max-width:420px;margin:auto;border-radius:24px;max-height:88dvh;overflow:auto}
+}
+/* queue: bar + bottom sheet on phone */
+#qbar .qi{display:flex;align-items:center;gap:10px}
+.qtx{display:block;min-width:0}
+.qtx b em{font-style:normal;opacity:.6;font-weight:400;font-size:12px;margin-left:4px}
+.qtx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:820px){
+ body.hasq #toast{bottom:calc(164px + env(safe-area-inset-bottom))}
+ dialog.qsheet{padding:0;border:0;width:100vw;max-width:100vw;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:80dvh;overflow:hidden;background:#fff;flex-direction:column}
+ dialog.qsheet[open]{display:flex;animation:qUp .3s cubic-bezier(.2,.9,.3,1)}
+ .qgrab{width:44px;height:5px;border-radius:9px;background:var(--ln);margin:9px auto 2px;flex:none}
+ .qdh{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 8px;font-size:17px;flex:none}
+ .qdh small{font-weight:400;color:var(--mut);font-size:13px;margin-left:6px}
+ .qdf{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);flex:none;background:#fff}
+ .qdf .btn{margin:0}
+ dialog.qsheet::backdrop{background:#0f172a66}
+}
+@keyframes qUp{from{transform:translateY(45%);opacity:0}}
+@media(min-width:821px){
+dialog.qsheet{display:none!important}
+}
+dialog.pop{border:2px solid #fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 50px var(--shc),0 4px 14px #0000001f;background:#fff}
+dialog.pop::backdrop{background:color-mix(in srgb,var(--s1) 38%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog.pop .in{padding-top:0;display:flex;flex-direction:column;max-height:inherit}
+dialog.pop .alh{margin:0 -22px 12px;padding:18px 18px 14px 20px;background:var(--hd);gap:12px;align-items:center}
+.alI{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;font-style:normal;box-shadow:0 4px 12px var(--shc);animation:bellRing 2.4s ease-in-out infinite;transform-origin:50% 12%}
+@keyframes bellRing{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(14deg)}72%{transform:rotate(-12deg)}78%{transform:rotate(9deg)}84%{transform:rotate(-6deg)}90%{transform:rotate(0)}}
+.alTt{flex:1;min-width:0}
+.alTt b{display:block;font-family:Mitr,Prompt,sans-serif;font-weight:500;font-size:18px;line-height:1.3}
+.alTt small{display:block;color:var(--mut);font-size:13px}
+dialog.pop .alh .ib{background:#ffffffcc;color:var(--ink)}
+:root[data-style=cool] dialog.pop .alh{color:#fff}
+:root[data-style=cool] .alTt small{color:#ffffffbf}
+:root[data-style=cool] dialog.pop{border-radius:18px;border-width:0}
+#alL{margin:0 -6px;padding:2px 6px}
+.ai .ax{padding:4px 0 2px}
+.ai .ax .btn{flex:1}
+@media(prefers-reduced-motion:reduce){
+.alI{animation:none}
+}
+#alSel{flex:none}
+.ack{display:none;flex:none;width:26px;height:26px;border-radius:9px;border:2px solid color-mix(in srgb,var(--c) 55%,#fff);background:#fff;position:relative}
+#al.sel .ack{display:block}
+.ai.on .ack{background:var(--c);border-color:var(--c)}
+.ai.on .ack::after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+#al.sel .ai{cursor:pointer}
+#al.sel .ai .ax{display:none}
+#al.sel #alAllB{display:none}
+.alBar{display:flex;gap:10px;margin-top:12px}
+.alBar.hide{display:none}
+.alBar .btn{flex:1;margin:0}
+dialog#dt[open]{display:flex;flex-direction:column;max-height:88dvh}
+#toast{width:max-content;max-width:min(90vw,440px);box-sizing:border-box;padding:11px 20px;border-radius:20px;font-size:14px;font-weight:500;line-height:1.45;text-align:center;background:color-mix(in srgb,var(--ink) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 28px #00000040;animation:tIn .22s ease-out}
+@keyframes tIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.pad button{-webkit-user-select:none;user-select:none;height:66px}
+@media(max-width:820px){
+ .qdf{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+ .qdf .btn{white-space:nowrap;font-size:15px;padding:14px 8px;overflow:hidden;text-overflow:ellipsis}
+}
+.syP,.syO{display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:500;box-shadow:0 10px 28px #00000040;animation:tIn .2s ease-out}
+.syP{background:#1c2240}
+.syO{background:#17724a}
+.syS{flex:none;width:16px;height:16px;border-radius:50%;border:3px solid #ffffff55;border-top-color:#fff;animation:syR .8s linear infinite}
+@keyframes syR{to{transform:rotate(360deg)}}
+.syE{background:#fff;color:#7a1220;border:2px solid #d1424f;border-radius:20px;padding:12px 16px;box-shadow:0 12px 32px #00000050;font-size:14px;line-height:1.45;animation:tIn .2s ease-out}
+.syE b{display:block;font-size:15px;margin-bottom:4px;color:#b3202c}
+.syE div{margin:2px 0;white-space:pre-line}
+.syE button{margin-top:8px;width:100%;border:0;border-radius:12px;padding:9px;background:#b3202c;color:#fff;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+#lg .xcw+*{padding-right:0}
+#lgA h3,#lgA h3+.mut{padding-right:50px}
+
+/* ===== แจ้งเตือน: รวมล็อตวันหมดอายุเดียวกัน (อ่านง่ายทั้งมือถือ/คอม) ===== */
+.ald{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:2;margin:14px 0 8px;padding:6px 4px 6px 12px;border-radius:12px;border-left:5px solid var(--c,#999);background:#fff;box-shadow:0 2px 0 #fff}
+.ald:first-child{margin-top:2px}
+.ald b{font-size:15px}.ald span{flex:1;color:var(--mut);font-size:12.5px;min-width:0}
+.ald .aldb{display:none;flex:none}#al.sel .ald .aldb{display:inline-flex}
+#alL .ai .t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+#alL .ai .q{align-self:flex-start;font-size:19px;white-space:nowrap}#alL .ai .q small{font-size:12px;font-weight:500;color:var(--mut)}
+.alc{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}
+.alc u{text-decoration:none;font-size:12px;color:var(--mut);margin-right:2px}
+.alc span{background:#fff;border:1px solid color-mix(in srgb,var(--c,#999) 45%,#fff);border-radius:8px;padding:1px 9px;font-weight:600;font-size:13px}
+/* ปุ่มในการ์ด: กรอบสีเดิม ในขาว ตัวอักษรสีเดิม */
+#alL .ai .ax{flex-basis:100%;padding:8px 0 0;gap:10px}
+#alL .ai .ax .btn{flex:1;background:#fff!important;border:1.5px solid currentColor;box-shadow:none;padding:9px 10px;font-size:14px;font-weight:600;white-space:nowrap}
+.aixs{flex-basis:100%;display:grid;gap:6px;padding:8px 0 0}
+.aix{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:6px 8px 6px 12px}
+.aix b{flex:1}.aix small{color:var(--mut)}
+.aixb{flex:none;width:38px;height:34px;border-radius:10px;background:#fff;border:1.5px solid var(--ac);color:var(--ac);cursor:pointer;font-size:15px}.aixb.rd{border-color:#d6336c;color:#d6336c}
+#al.sel .ai .aixs{display:none}
+
+/* ===== แจ้งเตือน: กรอบแยกตามวันหมดอายุ (หัววันที่เลื่อนค้างได้เฉพาะในกรอบของวันนั้น ไม่ชนวันอื่น) ===== */
+.alg{margin:0 0 16px;padding:0 8px 2px;border:2px solid color-mix(in srgb,var(--c,#999) 55%,#fff);border-radius:20px;background:color-mix(in srgb,var(--c,#999) 8%,#fff);box-shadow:0 3px 12px color-mix(in srgb,var(--c,#999) 16%,transparent)}
+.alg:first-child{margin-top:2px}
+.alg>.ald,.alg>.ald:first-child{margin:0 -8px 8px;padding:9px 12px 9px 14px;border:0;border-bottom:2px solid color-mix(in srgb,var(--c,#999) 40%,#fff);border-radius:17px 17px 0 0;background:color-mix(in srgb,var(--c,#999) 24%,#fff);box-shadow:none;top:0}
+.alg>.ald b{font-size:16px}
+.alg>.ald span{color:#4b5262}
+.alg .ai{margin-bottom:8px}
