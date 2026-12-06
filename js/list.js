@@ -51,9 +51,9 @@ function drawList(){
   const cls=[...new Set(p.l.map(e=>e.claim).filter(x=>x&&x!='-'))];
   h+=`<button class="rw ${SELB==p.b?'on':''}${p.q!=p.fq?' mx':''}" style="--c:${dc(p.d)}" onclick="pickP(${i})"><div class="dn${String(p.d).length>3?' d4':String(p.d).length==3?' d3':''}" style="--c:${dc(p.d)}">${isNaN(p.d)?'–':p.d}<small>วัน</small></div><div class="nm2"><b>${esc(p.n)}</b><small><span class="bcx">${esc(p.b)} · </span>${p.l.length} ล็อต${p.q!=p.fq?' · รวม '+p.q+' ชิ้น':''}</small>${dch(p)}${cls.length?'<div class="mcs">'+cls.map(x=>clPill(x)).join('')+'</div>':''}</div><div class="bar2"><i style="width:${isNaN(p.d)?0:Math.max(4,Math.min(Math.max(p.d,0),30)/30*100)}%;background:${dc(p.d)}"></i></div><div class="dt2">${fd(p.l[0].due)}</div><div class="qt"><b>${p.fq}</b><small>ชิ้น</small></div></button>`});
  $('lst').innerHTML=h||`<div class="mut" style="padding:36px 0;text-align:center"><div style="font-size:48px;line-height:1.2">🐱</div>${!loaded?(BR?'กำลังโหลดข้อมูล…':'เลือกสาขาเพื่อเริ่มใช้งาน'):'ไม่พบรายการ'}</div>`;drawDetail()}
-function dch(p){ // แยกยอดตามวันหมดอายุ (มือถือโชว์ 2 วันแรก · จอใหญ่ 3 วัน) ไม่ต้องกดเข้าไปดูทุกครั้ง
+function dch(p){ // แยกยอดตามวันหมดอายุ: โชว์ทุกวันในแถวเดียว เลื่อนซ้าย-ขวาดูได้ (มือถือปัดนิ้ว · คอมใช้ล้อเมาส์) ไม่ต้องกดเข้าไปดูทุกครั้ง
  const g={};p.l.forEach(e=>{const k=e.due||'';g[k]=(g[k]||0)+e.qty});const ks=Object.keys(g).sort();if(ks.length<2)return'';
- const n=wide()?3:2,sd=k=>{if(!k)return'ไม่ระบุ';const f=fd(k);return f.slice(0,5)+'/'+f.slice(-2)};
+ const n=12,sd=k=>{if(!k)return'ไม่ระบุ';const f=fd(k);return f.slice(0,5)+'/'+f.slice(-2)};
  return `<div class="dcs">${ks.slice(0,n).map((k,i)=>`<span class="dcp${i?'':' f'}" style="--c:${dc(days(k))}"><i></i>${sd(k)}<em>${g[k]}</em></span>`).join('')}${ks.length>n?`<span class="dcp more">+${ks.length-n}</span>`:''}</div>`}
 function pickP(i){SELB=GP[i].b;drawList();if(!wide())$('dt').showModal()}
 const alRefresh=()=>{if($('al').open)bellTap()}; // วาดรายการในหน้าต่างแจ้งเตือนใหม่เฉพาะตอนมันเปิดอยู่ ไม่เปิดเด้งขึ้นมาเอง
@@ -66,3 +66,7 @@ function drawExtra(){
  $('bn1').textContent=!BR?'เลือกสาขาเพื่อเริ่มใช้งาน':!E0.length?'ยังไม่มีข้อมูลในสาขานี้':hot?'มี '+hot+' ล็อตที่ต้องจัดการด่วน':'สต็อกปกติดี ไม่มีของหมดอายุเร่งด่วน';
  $('bn2').textContent=E0.length?(hot?'หมดอายุแล้ว '+ex.length+' ล็อต · หมดภายใน '+TH[0]+' วัน '+u7.length+' ล็อต':'ติดตามต่อได้ในหน้ารายการ (ล็อตทั้งหมด '+E0.length+')'):'กดสแกนหรือเพิ่มสินค้าเพื่อเริ่มต้น';
  RG=group(+$('f2').value);$('tbc').innerHTML=RG.map((e,i)=>{const k=days(e.due);return `<button type="button" class="rcd ${RSEL.has(e.k)?'sel':''}" style="--c:${COL[lv(k)]}" onclick="rTog(${i})"><span class="rck">${RSEL.has(e.k)?'✓':''}</span><span class="rcb2"><b>${esc(e.item)}</b><small>${esc(e.barcode)} · ${fd(e.due)}</small><span>${pill(k)}${clPill(e.claim)}</span></span><span class="rcq"><b>${e.qty}</b><small>ชิ้น</small></span></button>`}).join('')}
+
+/* ชิปวันหมดอายุในการ์ดรายการ: เลื่อนซ้าย-ขวาด้วยล้อเมาส์บนคอม (มือถือปัดนิ้วได้อยู่แล้ว) */
+document.addEventListener('wheel',e=>{const s=e.target.closest&&e.target.closest('.dcs');if(!s)return;const mx=s.scrollWidth-s.clientWidth;if(mx<=1||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+ if((e.deltaY>0&&s.scrollLeft<mx-1)||(e.deltaY<0&&s.scrollLeft>0)){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
