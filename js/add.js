@@ -3,11 +3,12 @@
    (สคริปต์ธรรมดา ไม่ใช่ ES module: ตัวแปร/ฟังก์ชันกลางใช้ร่วมกันทุกไฟล์)
    ============================================================ */
 let SEL=null,SG=[],pkKey='',SI=0,RC=[];
-try{RC=JSON.parse(ls('RC')||'[]')}catch(e){}
-const pushRc=(b,n)=>{RC=[{b,n}].concat(RC.filter(x=>x.b!=b)).slice(0,10);localStorage.setItem('RC',JSON.stringify(RC))};
+const rcKey=()=>'RC_'+(BR||'');
+try{RC=JSON.parse(ls(rcKey())||'[]')}catch(e){}
+const pushRc=(b,n)=>{RC=[{b,n}].concat(RC.filter(x=>x.b!=b)).slice(0,10);localStorage.setItem(rcKey(),JSON.stringify(RC))};
 const hueOf=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const drawRc=v=>{const inq=new Set(Q.map(x=>x.barcode));$('rc').innerHTML=(!SEL&&!v&&RC.length)?`<div class="rch"><b>⏱ เพิ่งคีย์ล่าสุด</b><button type="button" onclick="clrRc()">ล้าง</button></div><div class="rcs">${RC.map((x,i)=>{const h=hueOf(x.n);return `<button type="button" class="rcc ${inq.has(x.b)?'inq':''}" onclick="pickRc(${i})"><span class="rca" style="background:hsl(${h} 75% 90%);color:hsl(${h} 55% 28%)">${esc(([...String(x.n).trim()][0]||'?').toUpperCase())}</span><span class="rcn">${esc(x.n)}</span><i>${inq.has(x.b)?'✓ อยู่ในคิว':'แตะเพื่อเลือก'}</i></button>`}).join('')}</div>`:''};
-const clrRc=()=>{RC=[];localStorage.setItem('RC','[]');drawRc('')};
+const clrRc=()=>{RC=[];localStorage.setItem(rcKey(),'[]');drawRc('')};
 function pickRc(i){SEL={b:RC[i].b,n:RC[i].n};$('bc').value=RC[i].n;lookup();focusQty()}
 const qq=(i,n)=>{Q[i].qty=Math.max(1,Q[i].qty+n);drawQ()};
 const lotsOf=b=>{const l=D.entries.filter(e=>e.barcode==b).sort((x,y)=>String(x.due||'9').localeCompare(String(y.due||'9')));if(!l.length)return'';
@@ -51,16 +52,27 @@ function buildCL(){const ck='cls_'+BR;let sv=[];try{sv=JSON.parse(ls(ck)||'[]')}
  CL=[CL0].concat(l.map(n=>KNOWN[n]?[n,KNOWN[n][0],KNOWN[n][1]]:[n,PAL[k++%PAL.length],'#1c2240']));
  if(!CL.some(c=>c[0]==CLV))CLV='-';F.cl=F.cl.filter(x=>CL.some(c=>c[0]==x))}
 let VIA='',QNEW=0,Q=[];
-try{Q=JSON.parse(ls('Q')||'[]')}catch(e){}
+/* ===== คิวแยกตามสาขา: แต่ละสาขามีคิวของตัวเอง สลับสาขาแล้วคิวเดิมไม่ปน (กลับมาสาขาเดิมคิวยังอยู่) ===== */
+let QBR=BR,QALL={};
+function qRead(){try{const a=JSON.parse(ls('QA')||'null');if(a&&typeof a=='object'&&!Array.isArray(a))return a}catch(e){}
+ const o={};try{JSON.parse(ls('Q')||'[]').forEach(x=>{const k=x.br||BR||'';(o[k]=o[k]||[]).push(x)})}catch(e){}return o} // ย้ายคิวเก่า (ก้อนเดียว) เข้าสาขาของมันเอง
+QALL=qRead();Q=QALL[BR]||(QALL[BR]=[]);
+function qSave(){QALL[QBR]=Q;const o={};Object.keys(QALL).forEach(k=>{if(QALL[k]&&QALL[k].length)o[k]=QALL[k]});try{localStorage.setItem('QA',JSON.stringify(o));localStorage.removeItem('Q')}catch(e){}}
+function qSync(){if(QBR===BR)return;qSave();QBR=BR;Q=QALL[BR]||(QALL[BR]=[]);
+ try{RC=JSON.parse(ls(rcKey())||'[]')}catch(e){RC=[]}
+ try{SEL=null;['bc','due'].forEach(i=>{const e=$(i);if(e)e.value=''});if($('qty'))$('qty').value=1;if($('nmIn'))$('nmIn').value='';CLV='-';lookup();pv()}catch(e){} // ฟอร์มที่กรอกค้างอยู่เป็นของสาขาเดิม เคลียร์ให้
+ if(Q.length&&BR)toast('🧾 สาขา '+(BRN||BR)+' มีคิวค้างอยู่ '+Q.length+' รายการ')}
+function qOth(){const o=Object.keys(QALL).filter(k=>k!==BR&&QALL[k]&&QALL[k].length),h=o.length?'<div class="qoth">⚠️ คิวค้างของสาขาอื่น: '+o.map(k=>esc(k||'-')+' ('+QALL[k].length+' รายการ)').join(' · ')+' · สลับไปสาขานั้นเพื่อบันทึก</div>':'';
+ ['ql','qdl'].forEach(id=>{const e=$(id);if(!e)return;let n=document.getElementById(id+'o');if(!n){n=document.createElement('div');n.id=id+'o';e.after(n)}n.innerHTML=h})}
 let CLV='-',EC='-',F={from:'',to:'',cl:[],tab:''};
 const clr=n=>CL.find(c=>c[0]==n)||CL[0],clPill=n=>{const c=clr(n||'-');return `<span class="pill" style="--c:${c[1]};--t:${c[2]}">${esc(c[0])}</span>`};
 const chipsH=(sel,fn,m)=>CL.map((c,i)=>`<button type="button" class="chip ${(m?sel.includes(c[0]):sel==c[0])?'on':''}" style="--c:${c[1]};--t:${c[2]}" onclick="${fn}(${i})">${esc(c[0])}</button>`).join('');
 const tabs=()=>D.tabs||[],ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function drawAdd(){$('cl').innerHTML=chipsH(CLV,'setCl');const v=$('tabSel').value;$('tabSel').innerHTML=tabs().map(t=>`<option ${t==v?'selected':''}>${esc(t)}</option>`).join('');$('tabRow').classList.toggle('hide',tabs().length<2)}
 const setCl=i=>{CLV=CL[i][0];drawAdd()};
-function drawQ(){qLbl();localStorage.setItem('Q',JSON.stringify(Q));$('qdn').textContent=Q.length?Q.length+' รายการ · '+Q.reduce((a,x)=>a+x.qty,0)+' ชิ้น':'';$('qn').textContent=Q.length?Q.length+' รายการ · '+Q.reduce((a,x)=>a+x.qty,0)+' ชิ้น':'';$('qs').classList.toggle('hide',!Q.length);$('qcard').classList.toggle('e0',!Q.length);
+function drawQ(){qSync();qLbl();qSave();qOth();$('qdn').textContent=Q.length?Q.length+' รายการ · '+Q.reduce((a,x)=>a+x.qty,0)+' ชิ้น':'';$('qn').textContent=Q.length?Q.length+' รายการ · '+Q.reduce((a,x)=>a+x.qty,0)+' ชิ้น':'';$('qs').classList.toggle('hide',!Q.length);$('qcard').classList.toggle('e0',!Q.length);
  const qh=Q.map((x,i)=>`<div class="lc${i==Q.length-1&&QNEW?' fresh':''}" style="--c:${clr(x.claim)[1]}"><div class="t"><b>${esc(x.item)}</b><span class="mut">${esc(x.barcode)}${tabs().length>1?' · '+esc(x.tab):''}</span><div class="mcs">${pill(days(x.due))}<span class="mut" style="font-size:12px">${fd(x.due)}</span>${(x.claim&&x.claim!='-')?clPill(x.claim):''}</div></div><div class="r"><div class="qs3"><button onclick="qq(${i},-1)" aria-label="ลด">−</button><b>${x.qty}</b><button onclick="qq(${i},1)" aria-label="เพิ่ม">＋</button></div><button class="btn del sm" onclick="Q.splice(${i},1);drawQ()" aria-label="ลบรายการ">ลบ</button></div></div>`).join('')||'<p class="mut">ยังไม่มีรายการ สแกนหรือกรอกด้านซ้าย แล้วกด "เข้าคิว"</p>';QNEW=0;$('ql').innerHTML=qh;$('qdl').innerHTML=qh;if(!Q.length&&$('qd').open)$('qd').close()}
-function queue(silent){let b,item;
+function queue(silent){qSync();let b,item;
  if(SEL){b=SEL.b;item=SEL.n}else{const n=$('nmIn'),c=$('nbc');if(!n)return toast('พิมพ์ค้นหา แล้วเลือกสินค้าจากรายการ');item=n.value.trim();if(!item)return toast('ใส่ชื่อสินค้าใหม่');b=c.value.trim()||'NB'+Date.now().toString().slice(-9)}
  const q=+$('qty').value,d=pd($('due').value);
  if(!(q>0))return toast('ใส่จำนวน');if(!d)return toast('ใส่วันหมดอายุให้ถูกต้อง เช่น 14.2.26');
@@ -74,7 +86,7 @@ let ASB=null,AST=0,ASX=null;
 function autoScanCancel(){clearTimeout(AST);AST=0;if(ASB){ASB.remove();ASB=null}if(ASX){['pointerdown','keydown'].forEach(t=>document.removeEventListener(t,ASX,true));ASX=null}}
 function autoScanSoon(n){autoScanCancel();
  const b=document.createElement('div');b.id='asBar';b.setAttribute('role','status');
- b.innerHTML='<span class="asT">📷 เข้าคิวแล้ว '+n+' รายการ · กำลังเปิดกล้องสแกนต่อ…</span><button type="button" class="asN">สแกนเลย</button><button type="button" class="asX">ไม่ต้อง</button><i class="asP"></i>';
+ b.innerHTML='<div class="asT"><b>📷 เข้าคิวแล้ว '+n+' รายการ</b><small>กำลังเปิดกล้องสแกนต่อ…</small></div><button type="button" class="asN">สแกนเลย</button><button type="button" class="asX">ไม่ต้อง</button><i class="asP"></i>';
  document.body.appendChild(b);ASB=b;
  const run=()=>{autoScanCancel();scan('add').then(()=>{if(stream)$('scmsg').textContent='เข้าคิวแล้ว '+n+' รายการ · สแกนชิ้นต่อไปได้เลย'})};
  b.querySelector('.asN').onclick=run;b.querySelector('.asX').onclick=autoScanCancel;
@@ -82,7 +94,7 @@ function autoScanSoon(n){autoScanCancel();
  AST=setTimeout(run,2000)}
 function bumpQ(){const c=$('qcnt');if(!c)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
 const pendingItem=()=>!!SEL||!!($('nmIn')&&$('nmIn').value.trim());
-function qLbl(){const n=Q.length,c=n+(pendingItem()?1:0),b=$('qnow'),bar=$('qbar');if($('qcnt'))$('qcnt').textContent=n;
+function qLbl(){qSync();const n=Q.length,c=n+(pendingItem()?1:0),b=$('qnow'),bar=$('qbar');if($('qcnt'))$('qcnt').textContent=n;
  if(b)b.innerHTML='<i>💾</i><span class="f">'+(c>1?'บันทึกทั้งหมด ('+c+' รายการ)':'บันทึกชิ้นนี้เลย')+'</span><span class="s">บันทึก'+(c>1?' ('+c+')':'')+'</span>';
  if($('qadd'))$('qadd').classList.remove('hide');if($('qacts'))$('qacts').classList.remove('one');
  if($('qhint'))$('qhint').textContent='📷 สแกน → จำนวน → วันที่ → ＋ถัดไป · 💾 บันทึกจะรวมชิ้นที่ยังไม่เข้าคิวให้เองด้วย';
@@ -101,7 +113,7 @@ function toQ(){if(matchMedia('(max-width:820px)').matches){drawQ();if(!$('qd').o
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let SAVING=0;
 const nc=c=>c&&c!='-'?c:'';
-async function saveQ(){
+async function saveQ(){qSync();
  if(SAVING||!Q.length)return;
  if(Q.some(x=>x.br&&x.br!==BR))return toast('ในคิวมีรายการของสาขาอื่น กรุณาลบออกหรือสลับไปสาขาเดิมก่อนบันทึก');
  const batch=Q.slice(),add=[],up=new Map();SAVING=1;let sy=0;
@@ -120,3 +132,6 @@ async function saveQ(){
   syOk(nQ==1?'บันทึก '+q0.item+' ×'+q0.qty+' เรียบร้อย · บันทึกลงชีตแล้ว':'บันทึก '+nQ+' รายการ เรียบร้อย · บันทึกลงชีตแล้ว');
   if(miss)await load();else drawAll()} // ไม่ต้องโหลดทั้งชีทใหม่ แก้เฉพาะที่เพิ่ง/เปลี่ยน
  catch(e){if(sy)syFail('บันทึกสินค้าไม่สำเร็จ · '+e.message+' · รายการที่เหลือยังอยู่ในคิว กดบันทึกซ้ำได้ (ระบบกันบันทึกซ้ำให้)');else toast(e.message)}finally{SAVING=0}}
+
+/* แถบคิวรอบันทึกอยู่ใต้หัวหน้า "เพิ่มสินค้า" (มือถือเลื่อนตามหน้าจอ) ไม่ต้องเลื่อนลงไปดูด้านล่าง */
+(function(){const b=document.getElementById('qbar'),p=document.querySelector('#add .ph');if(b&&p&&b.previousElementSibling!==p)p.after(b)})();
